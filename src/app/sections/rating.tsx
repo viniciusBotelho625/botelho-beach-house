@@ -27,7 +27,7 @@ export function Rating() {
   } = useGoogleReviews();
 
   return (
-    <div className="min-h-[40rem]  flex flex-col antialiased items-center justify-center relative overflow-hidden bg-gray-200 py-16 lg:py-20">
+    <div className="min-h-160  flex flex-col antialiased items-center justify-center relative overflow-hidden bg-gray-200 py-16 lg:py-20">
       <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 mb-8 sm:mb-12">
         <div className="text-center mb-3 sm:mb-4">
           <p className="text-xs sm:text-sm uppercase tracking-wider text-primary font-semibold">
@@ -84,7 +84,7 @@ export function Rating() {
                   className="flex items-center gap-2 px-3 py-2 bg-blue-50 rounded-lg w-full sm:w-auto"
                 >
                   <svg
-                    className="w-4 h-4 flex-shrink-0"
+                    className="w-4 h-4 shrink-0"
                     viewBox="0 0 24 24"
                     fill="none"
                   >
@@ -112,7 +112,7 @@ export function Rating() {
                   className="flex items-center gap-2 px-3 py-2 bg-pink-50 rounded-lg w-full sm:w-auto"
                 >
                   <svg
-                    className="w-4 h-4 flex-shrink-0"
+                    className="w-4 h-4 shrink-0"
                     viewBox="0 0 24 24"
                     fill="none"
                   >
@@ -126,7 +126,7 @@ export function Rating() {
                       {airbnbRating.toFixed(1).replace(".", ",")} · Airbnb
                     </div>
                     <div className="text-xs text-pink-600">
-                      {airbnbTotal} {t("reviews.reviewsCount")}
+                      {`+${airbnbTotal}`} {t("reviews.reviewsCount")}
                     </div>
                   </div>
                 </Link>

@@ -38,11 +38,11 @@ const images: GalleryImage[] = [
   },
   {
     id: 7,
-    src: "https://res.cloudinary.com/dmeglebnu/image/upload/v1769216810/IMG_3338_erzmzi.jpg",
+    src: "https://res.cloudinary.com/dmeglebnu/image/upload/v1796140984/EB0B2CA6-C404-42D8-BB3F-ED894923FF7C_wwpchk.png",
   },
   {
     id: 8,
-    src: "https://res.cloudinary.com/dmeglebnu/image/upload/v1770737501/WhatsApp_Image_2026-02-10_at_12.27.21_4_qjxejo.jpg",
+    src: "https://res.cloudinary.com/dmeglebnu/image/upload/v1796140984/03A11AC1-5FA1-4492-BDF7-92DB734A0BB2_u0meqz.jpg",
   },
   {
     id: 9,
@@ -50,7 +50,7 @@ const images: GalleryImage[] = [
   },
   {
     id: 10,
-    src: "https://res.cloudinary.com/dmeglebnu/image/upload/v1769216813/IMG_0245_mmrvik.jpg",
+    src: "https://res.cloudinary.com/dmeglebnu/image/upload/v1796141255/IMG_0437_jgxatj.jpg",
   },
   {
     id: 11,
@@ -78,7 +78,7 @@ const images: GalleryImage[] = [
   },
   {
     id: 17,
-    src: "https://res.cloudinary.com/dmeglebnu/image/upload/v1769216812/IMG_3195_xaddl9.jpg",
+    src: "https://res.cloudinary.com/dmeglebnu/image/upload/v1796140984/IMG_0424_y3dlz0.jpg",
   },
   {
     id: 18,

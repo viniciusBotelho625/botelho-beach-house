@@ -1,13 +1,6 @@
 "use client";
 
-import {
-  Users,
-  ChevronRight,
-  ChevronDownIcon,
-  Plus,
-  Minus,
-  CalendarIcon,
-} from "lucide-react";
+import { ChevronRight, ChevronDownIcon, CalendarIcon } from "lucide-react";
 import { Calendar } from "./ui/calendar";
 import { useTranslation } from "react-i18next";
 import { Button } from "./ui/button";
@@ -15,7 +8,6 @@ import { Label } from "./ui/label";
 import { Popover, PopoverContent, PopoverTrigger } from "./ui/popover";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { ButtonRounded } from "./ButtonRounded";
 import { ptBR } from "date-fns/locale";
 import type { DateRange } from "react-day-picker";
 import { useQuery } from "@tanstack/react-query";
@@ -36,7 +28,6 @@ const BookingWidget = () => {
   });
   const [animals, setAnimals] = useState(0);
   const [guestsPopoverOpen, setGuestsPopoverOpen] = useState(false);
-  const totalGuests = guests.adultos + guests.criancas;
 
   // Buscar reservas do Airbnb usando TanStack Query com cache de 30 minutos
   const {
@@ -60,15 +51,12 @@ const BookingWidget = () => {
 
   const isDateBooked = (date: Date): boolean => {
     if (bookings.length === 0) return false;
-    const dateToCheck = new Date(date);
-    dateToCheck.setHours(0, 0, 0, 0);
-    return bookings.some((booking) => {
-      const bookingStart = new Date(booking.start);
-      bookingStart.setHours(0, 0, 0, 0);
-      const bookingEnd = new Date(booking.end);
-      bookingEnd.setHours(0, 0, 0, 0);
-      return dateToCheck >= bookingStart && dateToCheck < bookingEnd;
-    });
+
+    const dateToCheck = formatDateKey(date);
+
+    return bookings.some(
+      (booking) => dateToCheck >= booking.start && dateToCheck < booking.end,
+    );
   };
 
   /** Retorna true se algum dia no intervalo [from, to) estiver bloqueado. */
@@ -91,26 +79,30 @@ const BookingWidget = () => {
     return dateToCheck < today || isDateBooked(date);
   };
 
-  const handleCloseConfirmModal = () => {
-    setGuestsPopoverOpen(false);
+  const formatDateKey = (date: Date): string => {
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, "0");
+    const day = String(date.getDate()).padStart(2, "0");
+
+    return `${year}-${month}-${day}`;
   };
 
   const goToReservation = () => {
     const params = new URLSearchParams();
-    
-    if (checkInDate) params.set("checkIn", checkInDate.toISOString());
-    if (checkOutDate) params.set("checkOut", checkOutDate.toISOString());
-    
+
+    if (checkInDate) params.set("checkIn", formatDateKey(checkInDate));
+    if (checkOutDate) params.set("checkOut", formatDateKey(checkOutDate));
+
     if (guests.adultos > 0) params.set("adults", String(guests.adultos));
     if (guests.criancas > 0) params.set("children", String(guests.criancas));
     if (guests.bebes > 0) params.set("babies", String(guests.bebes));
     if (animals > 0) params.set("animals", String(animals));
-  
+
     const query = params.toString();
     const url = query ? `/?${query}#reservation` : `/#reservation`;
-    
+
     router.push(url);
-  
+
     setTimeout(() => {
       document.getElementById("reservation")?.scrollIntoView({
         behavior: "smooth",

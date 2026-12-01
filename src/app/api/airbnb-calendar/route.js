@@ -6,6 +6,14 @@ export async function GET() {
   const url = process.env.URL_SECRET_ICS;
   const AIRBNB_ICAL_URL = url;
 
+  function formatDateKey(date) {
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, "0");
+    const day = String(date.getDate()).padStart(2, "0");
+
+    return `${year}-${month}-${day}`;
+  }
+
   if (!AIRBNB_ICAL_URL) {
     console.error("❌ URL_SECRET_ICS não configurada no .env.local");
     return new Response(
@@ -101,42 +109,38 @@ export async function GET() {
     const events = ical.parseICS(icsText);
     console.log("📅 Total de eventos encontrados no ICS:", Object.keys(events).length);
 
+    
     const reservas = Object.values(events)
       .filter((e) => e.type === "VEVENT")
       .map((e) => {
-        // Converter datas para ISO strings para garantir serialização correta
-        let start, end;
-
         try {
-          if (e.start instanceof Date) {
-            start = e.start.toISOString();
-          } else if (e.start) {
-            start = new Date(e.start).toISOString();
-          } else {
-            console.warn("⚠️ Evento sem data de início:", e);
+          if (!e.start || !e.end) return null;
+
+          const startDate =
+            e.start instanceof Date ? e.start : new Date(e.start);
+
+          const endDate =
+            e.end instanceof Date ? e.end : new Date(e.end);
+
+          if (
+            isNaN(startDate.getTime()) ||
+            isNaN(endDate.getTime())
+          ) {
             return null;
           }
 
-          if (e.end instanceof Date) {
-            end = e.end.toISOString();
-          } else if (e.end) {
-            end = new Date(e.end).toISOString();
-          } else {
-            console.warn("⚠️ Evento sem data de fim:", e);
-            return null;
-          }
-        } catch (dateError) {
-          console.error("❌ Erro ao converter data:", dateError, e);
+          return {
+            start: formatDateKey(startDate),
+            end: formatDateKey(endDate),
+            summary: e.summary || "",
+          };
+        } catch (error) {
+          console.error("Erro ao processar evento:", error);
           return null;
         }
-
-        return {
-          start,
-          end,
-          summary: e.summary || "",
-        };
       })
-      .filter((r) => r !== null && r.start && r.end);
+      .filter((r) => r !== null);
+
 
     console.log(`✅ Processadas ${reservas.length} reservas válidas`);
     if (reservas.length > 0) {

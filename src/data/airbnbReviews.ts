@@ -106,4 +106,68 @@ export const airbnbReviews: AirbnbReview[] = [
     date: "27/12/2025",
     source: "airbnb",
   },
+  {
+    quote:
+      "Casa maravilhosa, aconchegante, local muito tranquilo, me senti em casa, foi exatamente o que eu estava precisando, sossego. Vinícius, o anfitrião, foi gentil e prestativo. Voltarei mais vezes com certeza.",
+    name: "Rosana",
+    rating: 5,
+    date: "20/11/2026",
+    source: "airbnb",
+  },
+  {
+    quote:
+      "Nossa estadia foi perfeita ótima localização  ambiente agradável o anfitrião Vinicius sempre proativo em nos responder casa ótima bem arejada a caseira super atenciosa  piscina Maravilhosa  com certeza voltaremos mais vezes 🙏🏻❤️",
+    name: "Bruno",
+    rating: 5,
+    date: "15/11/2026",
+    source: "airbnb",
+  },
+  {
+    quote:
+      "O anfitrião sempre muito presente quando tínhamos dúvidas, muito atencioso, deu orientações de lugares (parques para as crianças minha filha gostou e se divertiu muito). A casa extremamente arejada, bem iluminada, totalmente completa, está bem limpa e atendeu expectativas, fica próximo de bastante praias... Com certeza voltaremos",
+    name: "Victor",
+    rating: 5,
+    date: "30/08/2026",
+    source: "airbnb",
+  },
+  {
+    quote:
+      "Eu e meu namorado tivemos uma ótima experiência na casa, tudo organizado e limpo e foi muito fácil encontrar a casa. O anfitrião também foi muito solicito nos ajudando com pontos turísticos, restaurantes e dicas de ifood, responde rápido e foi gentil. Com certeza voltaríamos mais vezes para a casa.",
+    name: "Ísis",
+    rating: 5,
+    date: "30/05/2026",
+    source: "airbnb",
+  },
+  {
+    quote:
+      "Estadia simplesmente perfeita! Desde o primeiro contato, o Vinicius nos atendeu prontamente, sempre muito rápido e solícito nas respostas. A flexibilidade no horário de entrada foi um ponto crucial para decidirmos pela locação e fez toda a diferença para nós. A casa estava impecavelmente limpa e organizada, assim como a piscina, que estava maravilhosa! Outro ponto super positivo foi podermos levar nossos pets, o que tornou a experiência ainda mais especial.",
+    name: "Jaque",
+    rating: 5,
+    date: "08/09/2026",
+    source: "airbnb",
+  },
+  {
+    quote:
+      "O anfitrião desde o primeiro contato muito atencioso, deu orientações de lugares que poderíamos visitar, respondeu e orientou em todas as dúvidas, uma simpatia e educação gigantesca...",
+    name: "Debora",
+    rating: 5,
+    date: "12/11/2025",
+    source: "airbnb",
+  },
+  {
+    quote:
+      "A casa estava limpa, foi fácil de achar e ele muito atencioso e prestativo.",
+    name: "Luciana",
+    rating: 5,
+    date: "15/01/2026",
+    source: "airbnb",
+  },
+  {
+    quote:
+      "A estadia foi ótima! A casa é muito confortável, organizada e atendeu perfeitamente nossas expectativas. O Vinicius foi super atencioso desde o início, sempre prestativo e disponível para ajudar no que precisávamos. Com certeza é um lugar que voltaríamos novamente e recomendamos muito!",
+    name: "Jenifer",
+    rating: 5,
+    date: "20/05/2026",
+    source: "airbnb",
+  },
 ];
